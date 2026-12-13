@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#764ba2">
+    <title>IA Protege • Apoio à Mulher | E.E. Waldemir Barros da Silva</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ec4899'/%3E%3Cstop offset='100%25' stop-color='%23764ba2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 8 L85 22 L85 52 Q85 78 50 92 Q15 78 15 52 L15 22 Z' fill='url(%23g)'/%3E%3Cpath d='M58 38 Q58 30 50 30 Q42 30 42 38 Q42 44 47 47 L47 55 Q42 58 42 65 L58 65 Q58 58 53 55 L53 47 Q58 44 58 38 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M50 70 Q47 67 44 70 Q42 73 50 78 Q58 73 56 70 Q53 67 50 70 Z' fill='%23ec4899'/%3E%3C/svg%3E">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; min-height: 100dvh;
+            display: flex; justify-content: center; align-items: center;
+            padding: 0; overflow-x: hidden;
+        }
+        .chat-app {
+            background: white; border-radius: 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px; width: 100%;
+            height: 100vh; height: 100dvh;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        @media (min-width: 901px) {
+            body { padding: 20px; }
+            .chat-app { border-radius: 20px; height: 95vh; }
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 16px 15px; text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; z-index: 10;
+        }
+        .header-content {
+            display: flex; align-items: center; justify-content: center;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .logo-icon {
+            width: 44px; height: 44px; flex-shrink: 0;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        @media (min-width: 600px) { .logo-icon { width: 56px; height: 56px; } }
+        .header-text h1 {
+            font-size: 18px; margin-bottom: 2px; letter-spacing: 0.5px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .header-text p { font-size: 11px; opacity: 0.95; }
+        @media (min-width: 600px) {
+            .header { padding: 20px 25px; }
+            .header-text h1 { font-size: 22px; }
+            .header-text p { font-size: 13px; }
+        }
+        .status-indicator {
+            display: inline-block; width: 9px; height: 9px;
+            background: #10b981; border-radius: 50%; animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.85); }
+        }
+        .nav-tabs {
+            display: flex; background: #f3f4f6; border-bottom: 2px solid #e5e7eb;
+            overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .nav-tab {
+            flex: 1; min-width: 110px; padding: 12px 8px;
+            background: transparent; border: none; font-size: 13px;
+            font-weight: 600; color: #6b7280; cursor: pointer;
+            transition: all 0.3s; border-bottom: 3px solid transparent;
+            white-space: nowrap; font-family: inherit;
+        }
+        .nav-tab.active { color: #667eea; background: white; border-bottom-color: #667eea; }
+        .nav-tab:hover:not(.active) { background: #e5e7eb; }
+        .info-banner {
+            background: #fef3c7; border-bottom: 2px solid #f59e0b;
+            padding: 10px 15px; text-align: center;
+            color: #92400e; font-size: 12px; font-weight: 500;
+        }
+        .content-section {
+            flex: 1; overflow-y: auto; padding: 15px;
+            background: #f8f9fa; -webkit-overflow-scrolling: touch;
+        }
+        .content-section.hidden { display: none; }
+        @media (min-width: 600px) { .content-section { padding: 20px; } }
+        .welcome-message {
+            background: white; padding: 20px; border-radius: 15px;
+            margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .welcome-logo {
+            width: 80px; height: 80px; margin: 0 auto 12px; display: block;
+            filter: drop-shadow(0 4px 8px rgba(118, 75, 162, 0.3));
+        }
+        .welcome-message h2 { color: #667eea; margin-bottom: 12px; font-size: 19px; }
+        .welcome-message p {
+            color: #555; line-height: 1.6; margin-bottom: 10px;
+            font-size: 14px; text-align: left;
+        }
+        @media (min-width: 600px) {
+            .welcome-message { padding: 28px; }
+            .welcome-logo { width: 100px; height: 100px; }
+            .welcome-message h2 { font-size: 22px; }
+            .welcome-message p { font-size: 15px; }
+        }
+        .quick-topics { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 15px; }
+        @media (min-width: 500px) { .quick-topics { grid-template-columns: repeat(2, 1fr); } }
+        .topic-btn {
+            background: #f0f4ff; border: 2px solid #667eea; color: #667eea;
+            padding: 12px; border-radius: 10px; cursor: pointer;
+            transition: all 0.3s; font-size: 13px; text-align: left;
+            font-weight: 500; font-family: inherit;
+        }
+        .topic-btn:active { transform: scale(0.97); }
+        .topic-btn:hover { background: #667eea; color: white; transform: translateY(-2px); }
+        .message { margin-bottom: 12px; animation: slideIn 0.4s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message-bubble {
+            padding: 12px 15px; border-radius: 18px; max-width: 85%;
+            word-wrap: break-word; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-size: 14px;
+        }
+        @media (min-width: 600px) {
+            .message-bubble { max-width: 75%; padding: 15px 18px; font-size: 15px; }
+        }
+        .message.user { display: flex; justify-content: flex-end; }
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border-bottom-right-radius: 5px;
+        }
+        .message.assistant { display: flex; justify-content: flex-start; align-items: flex-start; gap: 8px; }
+        .message.assistant .avatar { width: 32px; height: 32px; flex-shrink: 0; margin-top: 4px; }
+        .message.assistant .message-bubble {
+            background: white; color: #333; border-bottom-left-radius: 5px;
+        }
+        .message-bubble p { margin: 6px 0; line-height: 1.6; }
+        .message-bubble strong { color: #667eea; }
+        .message.user .message-bubble strong { color: #fef3c7; }
+        .message-bubble ul, .message-bubble ol { margin: 8px 0 8px 18px; }
+        .message-bubble li { margin: 4px 0; }
+        .message-time { font-size: 11px; opacity: 0.7; margin-top: 5px; }
+        .typing-indicator {
+            display: flex; align-items: center; padding: 15px 18px;
+            background: white; border-radius: 18px; max-width: 80px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .typing-indicator span {
+            height: 8px; width: 8px; background: #667eea;
+            border-radius: 50%; display: inline-block;
+            margin: 0 2px; animation: typing 1.4s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+        .input-container {
+            padding: 12px; background: white;
+            border-top: 1px solid #e5e7eb;
+            display: flex; gap: 8px; align-items: flex-end;
+        }
+        @media (min-width: 600px) { .input-container { padding: 20px; gap: 10px; } }
+        .input-wrapper { flex: 1; position: relative; }
+        #userInput {
+            width: 100%; padding: 12px 50px 12px 15px;
+            border: 2px solid #e5e7eb; border-radius: 25px;
+            font-size: 16px; resize: none; font-family: inherit;
+            max-height: 100px; transition: border-color 0.3s; line-height: 1.4;
+        }
+        #userInput:focus { outline: none; border-color: #667eea; }
+        .char-count {
+            position: absolute; bottom: 8px; right: 12px;
+            font-size: 10px; color: #999; background: white; padding: 0 4px;
+        }
+        #sendBtn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border: none; width: 45px; height: 45px;
+            border-radius: 50%; cursor: pointer; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        @media (min-width: 600px) { #sendBtn { width: 50px; height: 50px; font-size: 20px; } }
+        #sendBtn:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        #sendBtn:active:not(:disabled) { transform: scale(0.95); }
+        #sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .emergency-footer {
+            background: #fee2e2; border-top: 2px solid #ef4444;
+            padding: 10px; text-align: center;
+        }
+        .emergency-footer p { color: #991b1b; font-weight: 600; margin-bottom: 6px; font-size: 12px; }
+        .emergency-buttons { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+        .emergency-btn {
+            background: #ef4444; color: white; border: none;
+            padding: 8px 14px; border-radius: 20px; cursor: pointer;
+            font-weight: 600; transition: all 0.3s; font-size: 12px; font-family: inherit;
+        }
+        @media (min-width: 600px) {
+            .emergency-footer { padding: 15px; }
+            .emergency-footer p { font-size: 14px; }
+            .emergency-btn { padding: 10px 20px; font-size: 14px; }
+        }
+        .emergency-btn:hover { background: #dc2626; transform: translateY(-2px); }
+        .emergency-btn:active { transform: scale(0.97); }
+        .info-card {
+            background: white; border-radius: 15px; padding: 18px;
+            margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .info-card h2 {
+            color: #667eea; margin-bottom: 12px; font-size: 18px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .info-card h3 { color: #764ba2; margin: 12px 0 8px 0; font-size: 15px; }
+        .info-card p { color: #555; line-height: 1.6; margin-bottom: 8px; font-size: 14px; }
+        .info-card ul { margin: 8px 0 12px 18px; }
+        .info-card li { color: #555; margin: 5px 0; line-height: 1.5; font-size: 14px; }
+        .violence-type {
+            background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%);
+            border-left: 4px solid #667eea; padding: 14px;
+            border-radius: 8px; margin: 12px 0;
+        }
+        .violence-type h3 { color: #667eea; margin-top: 0; font-size: 15px; }
+        .examples-box {
+            background: #fef9c3; border: 1px solid #facc15;
+            padding: 10px; border-radius: 8px;
+            margin-top: 8px; font-size: 13px;
+        }
+        .examples-box strong { color: #854d0e; }
+        .school-banner {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white; padding: 15px; border-radius: 12px;
+            margin-bottom: 15px; text-align: center;
+        }
+        .school-banner h2 { color: white !important; font-size: 16px; margin-bottom: 5px; }
+        .school-banner p { color: rgba(255,255,255,0.95); font-size: 13px; }
+        .policy-item {
+            background: white; border-left: 4px solid #f59e0b;
+            padding: 12px; margin: 10px 0; border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .policy-item strong { color: #f59e0b; display: block; margin-bottom: 5px; font-size: 14px; }
+        .policy-item p { font-size: 13px; color: #555; margin: 0; }
+        .contact-card {
+            background: linear-gradient(135deg, #ddd6fe 0%, #fce7f3 100%);
+            padding: 15px; border-radius: 12px;
+            margin-top: 15px; text-align: center;
+        }
+        .contact-card h3 { color: #764ba2; margin-bottom: 8px; }
+        .contact-card p { color: #555; font-size: 13px; margin: 4px 0; }
+    </style>
+</head>
+<body>
+
+    <!-- ÍCONE IA PROTEGE - SVG reutilizável -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ec4899"/>
+                <stop offset="50%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#764ba2"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbcfe8" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0"/>
+            </radialGradient>
+
+            <symbol id="iaProtegeIcon" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="95" fill="url(#glow)"/>
+                <path d="M100 18 L168 42 L168 100 Q168 152 100 184 Q32 152 32 100 L32 42 Z"
+                      fill="url(#shieldGrad)" stroke="#fff" stroke-width="2" stroke-opacity="0.3"/>
+                <path d="M100 28 L158 50 L158 100 Q158 145 100 172 Q42 145 42 100 L42 50 Z"
+                      fill="none" stroke="#fff" stroke-opacity="0.15" stroke-width="1.5"/>
+
+                <!-- Silhueta da mulher (perfil olhando para a direita) -->
+                <g transform="translate(100,100)">
+                    <!-- Cabelo trás (volume) -->
+                    <path d="M-22 -22 Q-32 -10 -32 8 Q-32 22 -27 32 Q-22 40 -15 42 L-15 25 Q-22 18 -25 5 Q-26 -10 -22 -22 Z"
+                          fill="#fff" opacity="0.95"/>
+                    <!-- Cabelo topo -->
+                    <path d="M-22 -22 Q-15 -42 5 -45 Q22 -42 22 -28 Q22 -22 18 -18 Q12 -32 0 -34 Q-12 -36 -20 -25 Z"
+                          fill="#fff" opacity="0.95"/>
+                    <!-- Rosto perfil -->
+                    <path d="M-10 -32 Q-2 -38 8 -34 Q18 -28 20 -18 Q22 -10 18 -3 Q22 0 20 5 Q15 12 8 13 Q4 13 0 11 L0 22 Q-3 28 -10 30 L-15 30 Q-15 12 -12 -2 Q-15 -18 -10 -32 Z"
+                          fill="#fff" opacity="0.95"/>
+                    <!-- Cabelo descendo -->
+                    <path d="M-15 30 Q-26 42 -22 56 L-2 56 L-3 30 Z"
+                          fill="#fff" opacity="0.95"/>
+                </g>
+
+                <!-- Circuitos saindo da cabeça -->
+                <g stroke="#fff" stroke-width="1.8" fill="none" opacity="0.9" stroke-linecap="round">
+                    <path d="M82 55 L65 47 L55 47"/>
+                    <circle cx="53" cy="47" r="2.5" fill="#fff"/>
+                    <path d="M80 70 L62 70 L52 64"/>
+                    <circle cx="50" cy="63" r="2.5" fill="#fff"/>
+                    <path d="M95 50 L95 36 L107 32"/>
+                    <circle cx="109" cy="31" r="2.5" fill="#fff"/>
+                    <path d="M75 80 L60 80"/>
+                    <circle cx="58" cy="80" r="2" fill="#fff"/>
+                </g>
+
+                <!-- Coração no peito -->
+                <path d="M100 132 Q94 126 88 130 Q82 134 84 140 Q86 148 100 156 Q114 148 116 140 Q118 134 112 130 Q106 126 100 132 Z"
+                      fill="#ec4899" stroke="#fff" stroke-width="1.5" stroke-opacity="0.5"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <div class="chat-app">
+        <div class="header">
+            <div class="header-content">
+                <svg class="logo-icon" viewBox="0 0 200 200"><use href="#iaProtegeIcon"/></svg>
+                <div class="header-text">
+                    <h1><span class="status-indicator"></span> IA Protege</h1>
+                    <p>E.E. Waldemir Barros da Silva • Apoio seguro e confidencial</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('chat')" id="tab-chat">💬 Chat</button>
+            <button class="nav-tab" onclick="switchTab('tipos')" id="tab-tipos">📚 Tipos</button>
+            <button class="nav-tab" onclick="switchTab('politicas')" id="tab-politicas">🏫 Políticas</button>
+            <button class="nav-tab" onclick="switchTab('ajuda')" id="tab-ajuda">🆘 Ajuda</button>
+        </div>
+
+        <div class="info-banner">
+            🔒 Conversa confidencial • Lembre-se de limpar seu histórico após usar
+        </div>
+
+        <div class="content-section" id="section-chat">
+            <div class="welcome-message" id="welcomeMessage">
+                <svg class="welcome-logo" viewBox="0 0 200 200"><use href="#iaProtegeIcon"/></svg>
+                <h2>Bem-vinda! Como posso ajudar você hoje?</h2>
+                <p>Sou a <strong>IA Protege</strong>, assistente virtual treinada para ajudar mulheres a <strong>identificar situações de violência</strong> e orientar sobre como buscar ajuda.</p>
+                <p>Você pode conversar comigo de forma <strong>confidencial e segura</strong>. Não guardo informações pessoais.</p>
+                <div class="quick-topics">
+                    <button class="topic-btn" onclick="sendQuickMessage('Estou vivendo uma situação de violência e preciso de ajuda')">🆘 Preciso de ajuda urgente</button>
+                    <button class="topic-btn" onclick="sendQuickMessage('Como identificar se estou sofrendo violência?')">🤔 Identificar violência</button>
+                    <button class="topic-btn" onclick="sendQuickMessage('Como fazer uma denúncia?')">📱 Como denunciar</button>
+                    <button class="topic-btn" onclick="sendQuickMessage('Quais são os tipos de violência?')">📚 Tipos de violência</button>
+                    <button class="topic-btn" onclick="sendQuickMessage('Tenho medo de denunciar, o que fazer?')">😰 Estou com medo</button>
+                    <button class="topic-btn" onclick="sendQuickMessage('Onde buscar ajuda e proteção?')">🏥 Onde buscar ajuda</button>
+                </div>
+            </div>
+            <div id="chatContainer"></div>
+        </div>
+
+        <div class="content-section hidden" id="section-tipos">
+            <div class="info-card">
+                <h2>📚 Os 5 Tipos de Violência Contra a Mulher</h2>
+                <p>Segundo a <strong>Lei Maria da Penha (Lei nº 11.340/2006)</strong>, existem cinco tipos de violência. Conhecer cada um é o primeiro passo para identificar e denunciar.</p>
+                <div class="violence-type">
+                    <h3>👊 1. Violência Física</h3>
+                    <p>Qualquer ato que ofenda a integridade ou saúde corporal da mulher.</p>
+                    <div class="examples-box"><strong>Exemplos:</strong> tapas, socos, empurrões, chutes, queimaduras, sufocamento, beliscões, puxões de cabelo, lançamento de objetos, uso de armas, feridas, fraturas.</div>
+                </div>
+                <div class="violence-type">
+                    <h3>😢 2. Violência Psicológica</h3>
+                    <p>Conduta que cause dano emocional, diminuição da autoestima ou prejudique o desenvolvimento da mulher.</p>
+                    <div class="examples-box"><strong>Exemplos:</strong> humilhações, xingamentos, ameaças, chantagem, manipulação, isolamento, controle, vigilância, ridicularização, perseguição (stalking), gaslighting.</div>
+                </div>
+                <div class="violence-type">
+                    <h3>🚫 3. Violência Sexual</h3>
+                    <p>Conduta que constranja a mulher a presenciar, manter ou participar de relação sexual não desejada.</p>
+                    <div class="examples-box"><strong>Exemplos:</strong> estupro (inclusive no casamento), forçar prática sexual, impedir uso de contraceptivos, forçar gravidez ou aborto, divulgação de imagens íntimas, assédio sexual.</div>
+                </div>
+                <div class="violence-type">
+                    <h3>💰 4. Violência Patrimonial</h3>
+                    <p>Conduta que retenha, subtraia ou destrua bens, documentos ou recursos econômicos.</p>
+                    <div class="examples-box"><strong>Exemplos:</strong> destruir objetos pessoais, esconder/rasgar documentos, controlar dinheiro, impedir trabalho, não pagar pensão, vender bens sem autorização.</div>
+                </div>
+                <div class="violence-type">
+                    <h3>💔 5. Violência Moral</h3>
+                    <p>Conduta que configure calúnia, difamação ou injúria contra a mulher.</p>
+                    <div class="examples-box"><strong>Exemplos:</strong> espalhar mentiras, ofender publicamente, expor a vida íntima, difamação nas redes sociais, acusações falsas.</div>
+                </div>
+            </div>
+            <div class="info-card">
+                <h2>🚨 Sinais de Alerta</h2>
+                <p>Você pode estar em uma situação de violência se seu parceiro ou alguém próximo:</p>
+                <ul>
+                    <li>Controla o que você veste, com quem fala ou aonde vai</li>
+                    <li>Faz você se sentir culpada por tudo</li>
+                    <li>Tem ciúme excessivo</li>
+                    <li>Te isola de familiares e amigos</li>
+                    <li>Já te machucou fisicamente, mesmo "uma vez só"</li>
+                    <li>Ameaça você, seus filhos ou animais</li>
+                    <li>Verifica seu celular constantemente</li>
+                    <li>Te humilha em público ou em privado</li>
+                    <li>Força relação sexual quando você não quer</li>
+                </ul>
+                <p><strong>Se você se identificou com qualquer um desses sinais, busque ajuda. Você não está sozinha.</strong></p>
+            </div>
+        </div>
+
+        <div class="content-section hidden" id="section-politicas">
+            <div class="school-banner">
+                <h2>🏫 E.E. Waldemir Barros da Silva</h2>
+                <p>Compromisso com a proteção e empoderamento das mulheres</p>
+            </div>
+            <div class="info-card">
+                <h2>🛡️ Políticas de Proteção</h2>
+                <p>A Escola Estadual Waldemir Barros da Silva adota políticas alinhadas com a legislação brasileira para garantir um ambiente seguro, acolhedor e livre de violência.</p>
+                <div class="policy-item"><strong>📜 1. Tolerância Zero à Violência</strong><p>A escola não tolera nenhuma forma de violência, assédio ou discriminação. Toda denúncia é levada a sério e investigada com sigilo.</p></div>
+                <div class="policy-item"><strong>🤝 2. Canal de Acolhimento Seguro</strong><p>Profissionais da orientação educacional preparados para acolher relatos de forma confidencial.</p></div>
+                <div class="policy-item"><strong>📚 3. Educação e Conscientização</strong><p>Rodas de conversa, palestras e projetos pedagógicos sobre igualdade de gênero e Lei Maria da Penha.</p></div>
+                <div class="policy-item"><strong>🔗 4. Parceria com Rede de Proteção</strong><p>Atuação em rede com Conselho Tutelar, CRAS, CREAS, Delegacia da Mulher e Ministério Público.</p></div>
+                <div class="policy-item"><strong>🚺 5. Apoio Psicossocial</strong><p>Alunas em situação de violência têm acesso a apoio psicológico e social.</p></div>
+                <div class="policy-item"><strong>👩‍🏫 6. Capacitação de Profissionais</strong><p>Professores e funcionários recebem orientações sobre como identificar sinais de violência.</p></div>
+                <div class="policy-item"><strong>📱 7. Combate ao Assédio Virtual</strong><p>Conscientização sobre cyberbullying e divulgação não consentida de imagens íntimas.</p></div>
+                <div class="policy-item"><strong>⚖️ 8. Aplicação da Lei nº 14.164/2021</strong><p>Cumprimento da BNCC com conteúdos de prevenção e Semana Escolar de Combate à Violência (março).</p></div>
+                <div class="policy-item"><strong>💜 9. Projeto "Escola Acolhedora"</strong><p>Iniciativa que transforma a escola em espaço seguro de escuta. Esta IA Protege faz parte das ações.</p></div>
+                <div class="policy-item"><strong>📞 10. Disque-Denúncia Acessível</strong><p>Os números 180 e 190 estão visíveis em pontos estratégicos da escola.</p></div>
+            </div>
+            <div class="info-card">
+                <h2>📋 Legislação de Referência</h2>
+                <ul>
+                    <li><strong>Lei Maria da Penha</strong> (11.340/2006)</li>
+                    <li><strong>Lei do Feminicídio</strong> (13.104/2015)</li>
+                    <li><strong>Lei nº 14.164/2021</strong> — BNCC e prevenção</li>
+                    <li><strong>Lei Carolina Dieckmann</strong> (12.737/2012)</li>
+                    <li><strong>Lei nº 13.718/2018</strong> — Importunação sexual</li>
+                    <li><strong>Estatuto da Criança e do Adolescente (ECA)</strong></li>
+                </ul>
+            </div>
+            <div class="contact-card">
+                <h3>💜 Compromisso da Escola</h3>
+                <p>"Construir um ambiente educacional onde toda mulher se sinta segura, respeitada e empoderada para sonhar e realizar."</p>
+                <p style="margin-top: 10px;"><strong>E.E. Waldemir Barros da Silva</strong></p>
+            </div>
+        </div>
+
+        <div class="content-section hidden" id="section-ajuda">
+            <div class="info-card">
+                <h2>🆘 Onde Buscar Ajuda</h2>
+                <h3>📞 Telefones de Emergência</h3>
+                <ul>
+                    <li><strong>180</strong> — Central da Mulher (24h, anônimo)</li>
+                    <li><strong>190</strong> — Polícia Militar</li>
+                    <li><strong>197</strong> — Polícia Civil</li>
+                    <li><strong>100</strong> — Disque Direitos Humanos</li>
+                </ul>
+                <h3>🏛️ Locais de Atendimento</h3>
+                <ul>
+                    <li><strong>Delegacia da Mulher (DEAM)</strong></li>
+                    <li><strong>Casa Abrigo</strong> — proteção sigilosa</li>
+                    <li><strong>CRAS / CREAS</strong> — apoio social e psicológico</li>
+                    <li><strong>Defensoria Pública</strong> — orientação jurídica gratuita</li>
+                    <li><strong>UBS / UPA / Hospitais</strong></li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h2>📝 Como Fazer uma Denúncia</h2>
+                <ol style="margin-left: 18px;">
+                    <li>Vá até uma <strong>Delegacia da Mulher</strong> ou comum</li>
+                    <li>Leve, se possível: <strong>RG, CPF, comprovante de residência</strong></li>
+                    <li>Faça o <strong>Boletim de Ocorrência</strong> — gratuito</li>
+                    <li>Solicite <strong>Medida Protetiva de Urgência</strong></li>
+                    <li>Guarde provas: <strong>fotos, áudios, mensagens, exames médicos</strong></li>
+                </ol>
+                <p style="margin-top: 12px;"><strong>Importante:</strong> você não precisa de advogado. Pode denunciar de forma <strong>anônima</strong> pelo 180.</p>
+            </div>
+            <div class="info-card">
+                <h2>🔐 Segurança Digital</h2>
+                <ul>
+                    <li>Limpe o histórico do navegador após usar</li>
+                    <li>Use o modo anônimo / aba privada</li>
+                    <li>Desative o salvamento automático de senhas</li>
+                    <li>Verifique se a localização do celular está desativada</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="input-container" id="inputContainer">
+            <div class="input-wrapper">
+                <textarea id="userInput" placeholder="Digite sua mensagem..." rows="1" maxlength="500"></textarea>
+                <span class="char-count" id="charCount">0/500</span>
+            </div>
+            <button id="sendBtn" onclick="sendMessage()">➤</button>
+        </div>
+
+        <div class="emergency-footer">
+            <p>⚠️ EM CASO DE EMERGÊNCIA:</p>
+            <div class="emergency-buttons">
+                <button class="emergency-btn" onclick="callEmergency('180')">📞 Ligue 180</button>
+                <button class="emergency-btn" onclick="callEmergency('190')">🚨 Ligue 190</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+// ============================================================
+// IA PROTEGE - sistema com múltiplas variações
+// ============================================================
+
+const conversationState = {
+    lastCategory: null,
+    usedVariations: {},
+    messageCount: 0,
+    topicsDiscussed: new Set()
+};
+
+const violenceKeywords = {
+    fisica: ['bate', 'bateu', 'bater', 'apanhei', 'apanhar', 'apanho', 'tapa', 'tapas', 'soco', 'socos',
+             'empurrão', 'empurrou', 'chute', 'chutou', 'machucou', 'machucar', 'machuca',
+             'agressão', 'agrediu', 'agredir', 'arranhou', 'puxou cabelo', 'queimou', 'sufocou',
+             'estrangulou', 'beliscou', 'arma', 'faca', 'me bateu', 'apanhando',
+             'roxo', 'hematoma', 'fratura', 'me machucou', 'me machuca', 'agressivo',
+             'me bate', 'violento', 'violenta', 'me agrediu', 'me agride', 'machucada'],
+    psicologica: ['humilhou', 'humilha', 'humilhação', 'xingou', 'xinga', 'me xinga', 'ameaça',
+                  'ameaçou', 'ameaçando', 'controla', 'controlador', 'me controla', 'ciúme', 'ciumento',
+                  'ciumes', 'isolou', 'me isolou', 'manipula', 'manipulação', 'gaslighting',
+                  'me persegue', 'persegue', 'stalker', 'vigia', 'olha meu celular',
+                  'ridiculariza', 'me diminui', 'desvaloriza', 'sou inútil', 'sou burra',
+                  'tenho medo dele', 'tenho medo dela', 'não me deixa', 'me proíbe', 'proibiu',
+                  'sem permissão', 'me grita', 'gritou', 'me culpa'],
+    sexual: ['estupro', 'estuprou', 'estuprar', 'forçou', 'forçar', 'forçando', 'sem meu consentimento',
+             'obrigou', 'obrigada a', 'sexo forçado', 'relação forçada',
+             'pegou à força', 'assédio sexual', 'assediou', 'fotos íntimas', 'nude',
+             'vazaram fotos', 'divulgou fotos', 'me forçou a transar', 'abuso sexual', 'abusou'],
+    patrimonial: ['quebrou meu', 'rasgou', 'destruiu', 'esconde dinheiro', 'pega meu dinheiro',
+                  'controla dinheiro', 'controle financeiro', 'não me deixa trabalhar',
+                  'tirou meus documentos', 'rasgou documento', 'rasgou rg', 'pegou meu cartão',
+                  'gasta meu salário', 'não paga pensão', 'pega meu salário', 'destruiu objetos'],
+    moral: ['difamou', 'difamação', 'caluniou', 'calúnia', 'injúria', 'me ofendeu', 'expôs',
+            'falou mal de mim', 'espalhou mentira', 'inventou história', 'humilhação pública',
+            'expôs nas redes', 'fala mal nas redes', 'mancha minha reputação'],
+    risco_iminente: ['quer me matar', 'vai me matar', 'ameaçou matar', 'ameaça de morte',
+                     'estou em perigo', 'risco de vida', 'tenho medo de morrer', 'tem arma',
+                     'mandou matar', 'preciso fugir', 'socorro', 'me ajude agora', 'não aguento mais']
+};
+
+const responseVariations = {
+    fisica: [
+`🚨 Identifico no que você compartilhou sinais claros de <strong>VIOLÊNCIA FÍSICA</strong>.
+
+Quero te dizer uma coisa importante: <strong>nada do que você fez justifica isso</strong>. Agressão física é crime previsto na Lei Maria da Penha — não importa quem foi, não importa o motivo.
+
+<strong>O que considero prioritário agora:</strong>
+• Se está em perigo neste momento, ligue <strong>190</strong>
+• Procure um hospital — peça <strong>laudo médico</strong> (vira prova oficial)
+• Vá a uma <strong>Delegacia da Mulher</strong> e registre o BO
+• Solicite <strong>Medida Protetiva de Urgência</strong> (afasta o agressor)
+
+Você está em local seguro agora? Quer que eu te ajude a planejar os próximos passos?`,
+
+`💜 Sinto muito que você esteja passando por isso. Pelo que descreveu, é <strong>violência física</strong> — e isso é crime, mesmo se aconteceu "só uma vez".
+
+Quero que você saiba: <strong>você não merecia isso. Em nenhuma circunstância.</strong>
+
+<strong>Caminhos para se proteger:</strong>
+• <strong>180</strong> — Central da Mulher (anônimo, 24h)
+• <strong>190</strong> — Polícia, em caso de risco agora
+• Hospital — atendimento + laudo médico (importante!)
+• Delegacia — BO + Medida Protetiva
+
+<strong>Provas que ajudam:</strong> fotos das marcas (com data), mensagens, áudios, testemunhas.
+
+Como você está se sentindo agora? Posso te ajudar com algum passo específico.`,
+
+`🚨 O que você está vivendo é <strong>violência física</strong> — e <strong>nenhuma forma de violência é normal ou aceitável</strong> em um relacionamento.
+
+Lei Maria da Penha (11.340/2006) protege você. Mesmo agressões "leves" são crime.
+
+<strong>Plano de proteção (passo a passo):</strong>
+1. Local seguro — vá para casa de família/amiga ou local público
+2. Hospital — atendimento e <strong>laudo de lesões</strong>
+3. Delegacia da Mulher (DEAM) — Boletim de Ocorrência
+4. Solicite a <strong>Medida Protetiva</strong> — sai em até 48h
+5. Ligue <strong>180</strong> para apoio psicológico
+
+Você tem alguém de confiança por perto? Posso te ajudar a pensar nos próximos passos com calma.`,
+
+`💔 Ler o que você escreveu me faz querer te abraçar. Isso é <strong>violência física</strong>, e eu preciso te dizer com firmeza: <strong>a culpa NUNCA é sua</strong>.
+
+Por mais que ele(a) diga que "foi sua culpa", que "você fez ele(a) perder a cabeça" — isso é manipulação. Adulto agride quem quer agredir.
+
+<strong>Você tem opções:</strong>
+• <strong>190</strong> agora, se estiver em perigo
+• <strong>180</strong> — só pra conversar e receber orientação (anônimo)
+• Hospital + Delegacia da Mulher
+• Defensoria Pública (advogado de graça)
+
+<strong>Casa Abrigo</strong> existe pra casos onde fugir é necessário. Acessada pelo 180.
+
+Posso te ajudar com alguma dessas etapas? Ou prefere falar mais sobre o que está sentindo?`
+    ],
+
+    psicologica: [
+`💜 Pelo que você descreveu, vejo sinais de <strong>VIOLÊNCIA PSICOLÓGICA</strong> — e isso é tão sério quanto a violência física, mesmo que não deixe marcas visíveis.
+
+Humilhar, controlar, isolar, ameaçar — tudo isso é crime na Lei Maria da Penha.
+
+<strong>Você está exagerando? NÃO.</strong> Quando alguém te faz duvidar dos seus próprios sentimentos, isso já é uma forma de manipulação.
+
+<strong>Caminhos:</strong>
+• <strong>180</strong> — orientação gratuita e anônima
+• Apoio psicológico no <strong>CRAS</strong> ou UBS
+• BO pode ser feito mesmo sem agressão física
+• Guarde mensagens, áudios, prints como provas
+
+Quer me contar mais sobre o que tem acontecido?`,
+
+`🌸 O que você está descrevendo é uma forma muito comum — e cruel — de violência: a <strong>psicológica</strong>. Ela machuca por dentro e muita gente demora pra perceber porque não tem hematoma.
+
+<strong>Algumas formas que ela toma:</strong>
+• Humilhações ("você não vale nada")
+• Controle (do celular, das amizades, do que você veste)
+• Ciúme excessivo (que é controle disfarçado)
+• Manipulação ("se você me deixar, vou me matar")
+• Ameaças
+
+<strong>Não é exagero seu.</strong> A lei reconhece isso como crime.
+
+<strong>O que pode ajudar:</strong>
+• Conversar com alguém de confiança
+• Buscar acompanhamento psicológico (gratuito no CRAS/UBS)
+• Ligar 180 só pra ouvir orientação
+
+Você gostaria de falar mais sobre o que está sentindo?`,
+
+`💜 Violência psicológica é traiçoeira porque quem sofre frequentemente questiona os próprios sentimentos. "Será que eu estou exagerando? Será que a culpa é minha?"
+
+<strong>NÃO. Você não está exagerando.</strong>
+
+Pelo que descreveu, há padrões de controle e abuso emocional. Isso afeta a saúde mental e é crime previsto na Lei Maria da Penha.
+
+<strong>Sinais que vejo no seu relato:</strong>
+• Você se sente diminuída
+• Tem medo de reações dele(a)
+• Sua autoestima está abalada
+• Foi sendo afastada de pessoas
+
+<strong>Recursos:</strong>
+• Boletim de Ocorrência pode ser feito
+• Medida Protetiva também
+• <strong>180</strong> oferece orientação 24h
+• CAPS / UBS oferecem apoio psicológico gratuito
+
+Quer falar sobre alguma situação específica?`,
+
+`💔 O que você descreve tem nome: <strong>violência psicológica</strong>. E é uma das mais difíceis de identificar — porque o agressor geralmente convence a vítima de que ela é o problema.
+
+<strong>Spoiler: você não é o problema.</strong>
+
+A Lei Maria da Penha protege você dessas situações:
+• Humilhação constante
+• Controle excessivo
+• Isolamento de família/amigos
+• Manipulação e chantagem emocional
+• Ameaças (mesmo as "implícitas")
+
+<strong>Próximos passos possíveis:</strong>
+• Confiar em <strong>uma pessoa</strong> próxima sobre o que vive
+• Procurar atendimento psicológico (CRAS é gratuito)
+• Registrar BO — sim, dá pra registrar mesmo sem agressão física
+• Guardar provas: prints de mensagens, áudios
+
+Posso ajudar com algo específico?`
+    ],
+
+    sexual: [
+`💜 O que você compartilhou é muito sério, e quero acolher isso com todo cuidado. <strong>Violência sexual é crime grave</strong> — e nenhuma pessoa, em nenhum contexto, tem o direito de fazer isso com você.
+
+Não importa se foi marido, namorado, ex, conhecido ou estranho. Não importa o que você vestia, onde estava ou o que disse antes. <strong>Sem consentimento é crime.</strong>
+
+<strong>O que pode (e deve) ser feito:</strong>
+1. <strong>Hospital de referência</strong> — peça atendimento como vítima de violência sexual (profilaxia HIV, anticoncepção, coleta de provas)
+2. Se foi recente: <strong>não tome banho, não troque roupa</strong> antes do exame
+3. Delegacia da Mulher — registro do BO
+4. Acompanhamento psicológico (essencial)
+
+Como você está agora? Em local seguro?`,
+
+`💔 Eu ouço você. O que aconteceu não foi sua culpa. <strong>Em hipótese alguma.</strong>
+
+A violência sexual é uma das maiores violações que existem, e o nosso ordenamento jurídico (Código Penal + Lei Maria da Penha + Lei 13.718/2018) reconhece isso.
+
+<strong>Importante saber:</strong>
+• Estupro <strong>dentro do casamento</strong> é crime
+• Forçar atos sexuais "leves" também é crime
+• Divulgar imagens íntimas sem consentimento é crime
+• Tirar/forçar uso de anticoncepcional é violência
+
+<strong>Apoio especializado:</strong>
+• Hospitais de referência têm núcleo específico (ligue 180 pra saber qual perto de você)
+• <strong>CREAS</strong> oferece apoio psicossocial
+• Defensoria Pública para acompanhamento jurídico
+
+Você precisa de ajuda urgente ou quer conversar mais antes de qualquer passo?`,
+
+`🌸 Sinto muito que você tenha passado por isso. Quero que saiba: <strong>te acredito. Não é exagero. Não é culpa sua.</strong>
+
+A violência sexual é crime hediondo na lei brasileira. Existem recursos pensados especificamente para acolher você:
+
+<strong>Atendimento médico:</strong>
+• Hospital de referência — atendimento completo e gratuito
+• Profilaxia para HIV deve ser feita em até 72 horas
+• Anticoncepção de emergência (até 5 dias)
+
+<strong>Atendimento jurídico:</strong>
+• Delegacia da Mulher (DEAM)
+• Boletim de Ocorrência sem custo
+• Medida Protetiva de Urgência
+
+<strong>Atendimento psicológico:</strong>
+• CREAS — apoio especializado
+• Núcleos de atendimento à mulher em hospitais
+
+Você quer que eu te ajude a entender algum desses serviços melhor?`
+    ],
+
+    patrimonial: [
+`💰 O que você descreveu se enquadra como <strong>violência patrimonial</strong> — sim, isso também é crime previsto na Lei Maria da Penha (art. 7º).
+
+Muita gente não sabe, mas controlar o dinheiro, esconder documentos, destruir bens da mulher, impedir que trabalhe — tudo isso é violência reconhecida pela lei.
+
+<strong>Estratégias práticas:</strong>
+• Faça <strong>cópias dos seus documentos</strong> (RG, CPF, certidões) e guarde com pessoa de confiança
+• Se possível, abra uma <strong>conta bancária só sua</strong> (conta digital simples basta)
+• Vá à Delegacia da Mulher e registre BO
+• Procure a <strong>Defensoria Pública</strong> para ações cíveis (pensão, divisão de bens)
+
+Existem programas que te ajudam: auxílio-aluguel, prioridade no Bolsa Família, Minha Casa Minha Vida. CRAS te orienta sobre isso.
+
+Quer falar mais sobre sua situação financeira específica?`,
+
+`💼 A violência patrimonial é uma forma comum e silenciosa de controle. Você está certa em estranhar isso. <strong>Não é normal e não é "coisa de homem provedor".</strong>
+
+Pela lei, é violência:
+• Esconder ou destruir seus documentos
+• Controlar todo seu salário/dinheiro
+• Impedir você de trabalhar
+• Destruir seus objetos pessoais
+• Não pagar pensão devida
+
+<strong>O que fazer:</strong>
+• Boletim de Ocorrência na DEAM
+• Defensoria Pública para ação civil (pensão, divisão de bens)
+• <strong>180</strong> para orientação completa
+• CRAS para auxílios sociais (Bolsa Família, auxílio-aluguel)
+
+A independência financeira é parte importante da liberdade. Posso te ajudar a planejar isso?`,
+
+`💜 Controle financeiro é uma das formas mais comuns de manter a mulher presa em uma relação abusiva. Reconhecer isso já é um passo enorme. <strong>Você tem direito ao seu próprio dinheiro, ao seu trabalho, aos seus bens.</strong>
+
+<strong>Lei Maria da Penha protege você:</strong>
+• Pode pedir Medida Protetiva incluindo questões patrimoniais
+• Tribunal pode determinar restituição de bens, suspensão de procurações, etc.
+
+<strong>Direitos importantes que muita gente não sabe:</strong>
+• <strong>Lei 11.340/06</strong> garante manutenção do vínculo trabalhista por até 6 meses se você precisar se afastar por causa da violência
+• Prioridade em programas habitacionais
+• Auxílio-aluguel em vários municípios
+
+Quer saber mais sobre algum direito específico?`
+    ],
+
+    moral: [
+`💔 O que você descreve é <strong>violência moral</strong> — calúnia, difamação, injúria. A lei reconhece e pune.
+
+Em contexto de relacionamento, há agravantes pela Lei Maria da Penha. Em contexto público (redes sociais, por exemplo), também há tipificação criminal.
+
+<strong>Provas são essenciais aqui:</strong>
+• Prints de tudo (com data, hora, URL)
+• Áudios e vídeos
+• Nomes de testemunhas
+• Capturas de tela do contexto
+
+<strong>Caminhos:</strong>
+• Delegacia da Mulher — BO
+• Defensoria Pública — ação cível por danos morais
+• Em casos de exposição íntima: <strong>Lei 13.718/2018</strong> tipifica especificamente
+
+Você quer falar mais sobre o que tem acontecido?`,
+
+`💜 Espalhar mentiras, ofender publicamente, expor sua intimidade — isso tem nome e é crime. <strong>Sua reputação tem valor</strong> e a lei te protege.
+
+A violência moral às vezes é minimizada ("ah, é só fofoca") mas pode destruir vidas. Em contexto familiar/afetivo, é tipificada na Lei Maria da Penha.
+
+<strong>Como agir:</strong>
+1. Documente tudo — prints, áudios, mensagens
+2. Faça BO na Delegacia da Mulher
+3. Procure Defensoria Pública (atendimento gratuito)
+4. Se foram imagens íntimas: lei específica (Lei 13.718) com pena ampliada
+
+Estou aqui se quiser detalhar mais a situação.`
+    ],
+
+    emergencia: [
+`🚨🚨 <strong>SITUAÇÃO DE RISCO</strong> 🚨🚨
+
+Sua segurança vem ANTES de qualquer outra coisa.
+
+📞 <strong>LIGUE 190 AGORA</strong> (Polícia Militar)
+📞 <strong>LIGUE 180</strong> (Atendimento à Mulher)
+
+<strong>Se não puder ligar, escreva:</strong>
+• WhatsApp para alguém de confiança
+• Mande sua localização
+
+<strong>Se não puder fazer nem isso:</strong>
+• Vá para um local público IMEDIATAMENTE — supermercado, farmácia, vizinho
+• Procure delegacia ou hospital — peça socorro
+• Bata em qualquer porta
+
+<strong>Casa Abrigo</strong> oferece proteção sigilosa em casos como o seu — acessada via 180.
+
+Por favor, me responda: você está em local seguro agora?`,
+
+`🚨 <strong>EMERGÊNCIA — PROTEJA-SE PRIMEIRO</strong>
+
+Sua vida importa mais do que tudo. Vou direto ao ponto:
+
+📞 <strong>190</strong> — chame a polícia AGORA
+📞 <strong>180</strong> — Central da Mulher (24h)
+
+<strong>Plano de fuga rápido:</strong>
+1. Pegue documentos, dinheiro e celular se puder
+2. Saia para local público
+3. Peça socorro a qualquer pessoa
+4. Vá direto à delegacia ou hospital
+
+<strong>Importante:</strong> Casa Abrigo existe pra te proteger em local secreto. Pelo 180 você consegue.
+
+Você está conseguindo se mover? Está em local seguro? Me conte como posso ajudar agora.`
+    ],
+
+    denuncia: [
+`📱 <strong>COMO FAZER UMA DENÚNCIA</strong>
+
+<strong>Por telefone (mais rápido):</strong>
+• <strong>180</strong> — Central da Mulher (24h, gratuito, anônimo)
+• <strong>190</strong> — Polícia (emergências)
+• <strong>100</strong> — Disque Direitos Humanos
+
+<strong>Presencialmente:</strong>
+1. Procure uma <strong>Delegacia da Mulher (DEAM)</strong>
+2. Não tem DEAM? Qualquer delegacia comum atende
+3. Leve, se possível: RG, CPF, comprovante (não é obrigatório!)
+4. Faça o <strong>Boletim de Ocorrência</strong> (gratuito)
+5. Solicite <strong>Medida Protetiva de Urgência</strong>
+
+<strong>O que ajuda:</strong> fotos, áudios, mensagens, laudos médicos, testemunhas.
+
+<strong>Você não precisa de advogado.</strong> E pode denunciar de forma anônima pelo 180.
+
+Quer ajuda com alguma etapa específica?`,
+
+`📞 Vou te explicar como funciona a denúncia, passo a passo:
+
+<strong>1️⃣ Onde ir:</strong>
+• Delegacia da Mulher (DEAM) — especializada
+• Qualquer delegacia comum, se não houver DEAM
+• Pelo 180, se preferir anônimo
+
+<strong>2️⃣ O que levar:</strong>
+• Documentos pessoais (se tiver)
+• Provas (mensagens, fotos, laudos)
+• Nomes de testemunhas, se houver
+• <em>Tudo isso é desejável, não obrigatório</em>
+
+<strong>3️⃣ O que vai acontecer:</strong>
+• Você relata o ocorrido
+• É lavrado o BO
+• Pode pedir Medida Protetiva (sai em até 48h)
+• Você recebe orientações sobre próximos passos
+
+<strong>4️⃣ Após o BO:</strong>
+• Direito a sigilo
+• Direito a acompanhamento psicológico
+• Possível encaminhamento a Casa Abrigo
+
+Tem algum medo específico de denunciar? Posso te ajudar a pensar nisso.`
+    ],
+
+    medo: [
+`💜 Medo é uma reação completamente compreensível. <strong>Você está sendo corajosa só por buscar informação.</strong>
+
+Cada medo tem uma resposta:
+
+🤔 <em>"Ele vai fazer pior"</em>
+→ Existe a Medida Protetiva (afasta o agressor de você). Em casos graves, Casa Abrigo (local secreto e seguro).
+
+🤔 <em>"Não tenho dinheiro"</em>
+→ Auxílio-aluguel, prioridade no Bolsa Família e MCMV. CRAS te ajuda com isso.
+
+🤔 <em>"E meus filhos?"</em>
+→ Defensoria Pública resolve guarda, pensão, tudo de graça.
+
+🤔 <em>"Ninguém vai acreditar"</em>
+→ Profissionais da DEAM são treinados pra acolher sem julgamento.
+
+🤔 <em>"Ainda amo essa pessoa"</em>
+→ Sentimentos confusos são normais. Mas amor não é aceitar violência.
+
+<strong>Comece pequeno:</strong> ligue 180 só pra conversar. Anônimo. Você não precisa decidir tudo agora.
+
+Qual seu maior medo no momento?`,
+
+`🌸 É natural sentir medo. Quem te diz que é "exagero" não está no seu lugar. <strong>Mas você não precisa enfrentar tudo de uma vez.</strong>
+
+Pequenos passos primeiro:
+
+✨ <strong>Passo 1 — Confiar em alguém</strong>
+Uma pessoa. Família, amiga, professora. Só uma. O isolamento é parte da violência, romper isso já é progresso.
+
+✨ <strong>Passo 2 — Buscar informação</strong>
+180 é anônimo. Nada que você falar lá vai vazar. Eles só orientam.
+
+✨ <strong>Passo 3 — Cuidar de si</strong>
+Atendimento psicológico no CRAS é gratuito. Te ajuda a clarear a cabeça.
+
+✨ <strong>Passo 4 — Quando se sentir pronta</strong>
+Aí sim pensar em denúncia, com apoio.
+
+<strong>Você está no controle do tempo.</strong> O que mais te preocupa agora?`,
+
+`💜 Sinto muito que precise lidar com esse medo. Vou te dar uma perspectiva: <strong>denunciar quase sempre é mais seguro do que continuar escondendo</strong>. A violência tende a aumentar com o tempo, não diminuir.
+
+Mas eu entendo que cada situação é única. Vamos pensar juntas:
+
+<strong>Se o medo é da reação dele(a):</strong>
+→ Medida Protetiva pode ser concedida em 48h. Ele(a) é proibido de chegar perto.
+
+<strong>Se o medo é financeiro:</strong>
+→ A lei garante manutenção do emprego se você precisar se afastar. Auxílio-aluguel existe.
+
+<strong>Se o medo é "perder a família":</strong>
+→ Família que machuca não é família. Mas mesmo assim, há mediação possível em alguns casos.
+
+<strong>Se o medo é não saber por onde começar:</strong>
+→ Comece pelo 180. Sem compromisso. Só pra ouvir.
+
+Qual desses medos mais ressoa com o que você sente?`
+    ],
+
+    tipos: [
+`📚 <strong>OS 5 TIPOS DE VIOLÊNCIA</strong> (Lei Maria da Penha)
+
+<strong>1. 👊 FÍSICA</strong> — atos contra a integridade corporal
+<em>Tapas, socos, empurrões, queimaduras, sufocamento, uso de armas.</em>
+
+<strong>2. 😢 PSICOLÓGICA</strong> — dano emocional e à autoestima
+<em>Humilhações, ameaças, ciúme excessivo, isolamento, manipulação, controle, gaslighting, perseguição.</em>
+
+<strong>3. 🚫 SEXUAL</strong> — relação sexual não consentida
+<em>Estupro (inclusive no casamento), assédio, divulgação de imagens íntimas, impedir uso de anticoncepcional.</em>
+
+<strong>4. 💰 PATRIMONIAL</strong> — bens, documentos, dinheiro
+<em>Rasgar documentos, controlar dinheiro, impedir trabalho, destruir objetos pessoais, não pagar pensão.</em>
+
+<strong>5. 💔 MORAL</strong> — calúnia, difamação, injúria
+<em>Espalhar mentiras, expor a vida íntima, ofender a reputação, difamar nas redes.</em>
+
+Você se identifica com algum tipo específico? Posso me aprofundar.`,
+
+`📖 Vou te apresentar os 5 tipos previstos na Lei Maria da Penha. Importante saber: <strong>uma situação pode envolver vários tipos ao mesmo tempo</strong>.
+
+<strong>👊 FÍSICA</strong>
+Toda agressão corporal — desde "puxões" até espancamento. Mesmo "uma vez só" é violência.
+
+<strong>😢 PSICOLÓGICA</strong>
+Talvez a mais comum. Humilhar, controlar, ameaçar, isolar, manipular ("você está louca"). Não deixa marca, mas adoece.
+
+<strong>🚫 SEXUAL</strong>
+Forçar atos sexuais (sim, marido pode ser estuprador), assediar, expor imagens íntimas, controlar reprodução.
+
+<strong>💰 PATRIMONIAL</strong>
+Controlar dinheiro, esconder documentos, destruir objetos, não pagar pensão. Mantém a vítima dependente.
+
+<strong>💔 MORAL</strong>
+Calúnia, difamação, exposição em redes. Atinge sua reputação.
+
+Para ver detalhes e exemplos completos, vá na aba <strong>"📚 Tipos"</strong>. Quer que eu detalhe algum específico?`
+    ],
+
+    ajuda: [
+`🏥 <strong>ONDE BUSCAR AJUDA</strong>
+
+<strong>📞 Ligações gratuitas:</strong>
+• <strong>180</strong> — Central da Mulher (24h, anônimo)
+• <strong>190</strong> — Polícia Militar
+• <strong>100</strong> — Disque Direitos Humanos
+
+<strong>🏛️ Locais presenciais:</strong>
+• Delegacia da Mulher (DEAM)
+• Casa Abrigo (proteção sigilosa, via 180)
+• CRAS / CREAS (apoio psicossocial gratuito)
+• Defensoria Pública (jurídico gratuito)
+• UBS / UPA / Hospitais
+
+<strong>📱 Apps:</strong>
+• "Direitos Humanos Brasil"
+• "Salve Maria" (botão de pânico)
+
+<strong>🏫 Na escola:</strong>
+A E.E. Waldemir Barros da Silva tem profissionais preparados para acolher com sigilo.
+
+Tudo gratuito e confidencial. Quer ajuda pra escolher o melhor caminho?`,
+
+`🆘 Vou te listar o que está disponível, separado por tipo de necessidade:
+
+<strong>SE PRECISA DE EMERGÊNCIA AGORA:</strong>
+• 190 (polícia)
+• 180 (Central da Mulher 24h)
+
+<strong>SE PRECISA DE APOIO PSICOLÓGICO:</strong>
+• CRAS (gratuito)
+• CREAS (especializado em violência)
+• UBS (atendimento básico)
+
+<strong>SE PRECISA DE AJUDA JURÍDICA:</strong>
+• Defensoria Pública (gratuito)
+• Delegacia da Mulher (BO + Medida Protetiva)
+
+<strong>SE PRECISA DE LOCAL SEGURO:</strong>
+• Casa Abrigo (sigilosa, via 180)
+• Casa de família/amiga
+• Hospital (atende e encaminha)
+
+<strong>SE PRECISA DE APOIO SOCIAL:</strong>
+• CRAS (cadastro em programas, Bolsa Família, etc.)
+• Auxílio-aluguel (varia por município)
+
+Qual dessas situações se encaixa mais com você agora?`
+    ],
+
+    saudacao: [
+`Olá! 💜 Que bom que você está aqui.
+
+Sou a <strong>IA Protege</strong>, assistente da E.E. Waldemir Barros da Silva. Estou aqui pra te ouvir, sem julgamento.
+
+Tudo que você compartilhar é confidencial. Não guardo informações pessoais.
+
+<strong>Como posso ajudar?</strong> Você pode:
+• Me contar o que está acontecendo
+• Tirar dúvidas sobre violência ou denúncia
+• Conversar sobre como está se sentindo
+
+Pode falar com tranquilidade.`,
+
+`Oi! 🌸 Estou aqui pra te ouvir e ajudar no que precisar.
+
+Sou a <strong>IA Protege</strong> — uma assistente virtual feita pra apoiar mulheres em situação de violência ou que querem se informar sobre o tema.
+
+<strong>Conversa 100% confidencial.</strong>
+
+O que você gostaria de fazer hoje? Pode me contar uma situação, perguntar sobre tipos de violência, sobre denúncia, ou só conversar.`,
+
+`Olá! 💜 Bem-vinda à <strong>IA Protege</strong>.
+
+Estou aqui pra ajudar com qualquer questão sobre violência contra a mulher — identificar, entender direitos, planejar denúncia, ou só ter alguém pra ouvir.
+
+A conversa fica entre nós. Sem registros pessoais.
+
+Como posso te ajudar agora?`
+    ],
+
+    agradecimento: [
+`Fico muito feliz em poder ajudar! 💜
+
+Lembra: você é forte, você merece respeito, <strong>você não está sozinha</strong>.
+
+Se precisar de mim de novo, é só voltar. E em qualquer momento de risco:
+• <strong>180</strong> (Central da Mulher)
+• <strong>190</strong> (Emergência)
+
+Cuide-se. 🌸`,
+
+`Por nada! 🌸 É pra isso que eu existo.
+
+Se mais alguma coisa surgir, pode voltar. E lembre dos números importantes:
+• <strong>180</strong> — apoio 24h, anônimo
+• <strong>190</strong> — emergências
+
+Você é mais forte do que imagina. 💜`,
+
+`💜 Foi importante pra mim você ter buscado ajuda. Esse é um passo enorme.
+
+Volte sempre que precisar. E não esqueça:
+• <strong>180</strong> e <strong>190</strong> são linhas seguras
+• Há gente pronta pra te apoiar
+• Você merece uma vida em paz
+
+Cuide-se com carinho. 🌸`
+    ],
+
+    default: [
+`💜 Estou aqui pra te ouvir.
+
+Pode me contar o que está acontecendo? Tudo o que você falar é confidencial.
+
+Posso te ajudar com:
+• Identificar tipos de violência
+• Entender como denunciar
+• Saber onde buscar ajuda
+• Conversar sobre seus sentimentos
+
+Ou, se preferir, só me conte como você está hoje. 🌸`,
+
+`🌸 Estou ouvindo. Pode falar com tranquilidade.
+
+Se quiser, eu posso te ajudar com:
+• <strong>Tipos de violência</strong> (e como identificar)
+• <strong>Como fazer uma denúncia</strong> passo a passo
+• <strong>Onde buscar ajuda</strong> presencial
+• <strong>Lidar com medo</strong> e dúvidas
+
+Pode também só me contar o que está sentindo. Não tem pressa.`,
+
+`💜 Conta pra mim. O que está te trazendo aqui hoje?
+
+Posso te apoiar identificando o que você está passando, explicando seus direitos, mostrando onde buscar ajuda, ou só ouvindo.
+
+Sem julgamento, sem pressa.`
+    ]
+};
+
+// Follow-ups: quando a pessoa continua na mesma categoria
+const followUps = {
+    fisica: [
+        `Continue, estou ouvindo. Você consegue me contar há quanto tempo isso vem acontecendo? E você tem alguém de confiança que sabe da situação?`,
+        `Obrigada por confiar em mim. Quero entender melhor — você tem onde ir caso precise sair de casa rapidamente? Tem documentos seus em local seguro?`,
+        `Entendo. Algumas perguntas que podem ajudar a planejar: você tem filhos? Tem trabalho próprio? Sua família mora perto? Isso ajuda a pensar nos próximos passos juntas.`,
+        `Você está sendo muito corajosa em falar sobre isso. Há marcas físicas atualmente? Já procurou atendimento médico alguma vez?`
+    ],
+    psicologica: [
+        `Quero entender melhor. Esse comportamento começou recentemente ou vem de longa data? Você consegue identificar o que costuma "desencadear" essas situações?`,
+        `É comum em violência psicológica a vítima ser isolada. Você ainda tem contato com sua família e amigos? Alguém próximo desconfia do que está acontecendo?`,
+        `Pelo que descreveu, há um padrão de controle. Como você se sente quando ele(a) não está por perto — alívio, medo, ansiedade?`,
+        `Pequenas perguntas que ajudam: você consegue tomar decisões sozinha? Você se sente livre pra usar seu próprio celular, sair quando quer?`
+    ],
+    sexual: [
+        `Quero respeitar seu tempo. Você quer falar mais sobre o que aconteceu, ou prefere que eu te oriente sobre os próximos passos práticos?`,
+        `Importante saber: você está em um lugar seguro agora? Aconteceu recentemente (últimas 72h) ou há mais tempo?`,
+        `Não precisa contar detalhes se não quiser. Você já procurou atendimento médico? Tem alguém de confiança que sabe?`
+    ],
+    patrimonial: [
+        `Vamos pensar em soluções práticas. Você tem acesso a algum dinheiro próprio, mesmo que pouco? Tem cópias dos seus documentos guardadas em outro lugar?`,
+        `Algumas perguntas pra entender: você trabalha fora? Tem conta bancária no seu nome? Recebe algum benefício social?`,
+        `A independência financeira é parte da liberdade. Você tem familiares ou amigos que poderiam te ajudar inicialmente?`
+    ],
+    moral: [
+        `Você guardou as provas do que aconteceu — prints, mensagens, áudios? Isso fortalece muito qualquer processo.`,
+        `Há testemunhas do que ele(a) tem feito? Pessoas que viram ou ouviram?`,
+        `Em que contexto isso acontece principalmente — dentro de casa, em redes sociais, em público?`
+    ],
+    emergencia: [
+        `Por favor, me responda: você está em local seguro neste momento? Você consegue ligar pra alguém agora?`,
+        `Se você puder me dizer só "estou segura" ou "preciso ajuda", eu já te oriento melhor. Sua segurança é prioridade.`
+    ]
+};
+
+const contextualResponses = {
+    sim: [
+        `💜 Que bom que está se sentindo à vontade pra continuar. Pode me contar mais.`,
+        `🌸 Estou aqui. Continue.`,
+        `Estou ouvindo. Pode falar.`
+    ],
+    nao_sei: [
+        `💜 Tudo bem não saber. A gente vai indo no seu tempo. O que mais te incomoda nessa situação?`,
+        `🌸 Sem problemas. Que tal começarmos pelo que mais te preocupa hoje?`,
+        `Entendo. Vamos por partes — você está em segurança neste momento?`
+    ],
+    triste: [
+        `💜 Sinto muito. É justo se sentir assim. O que você está vivendo é difícil de verdade. Estou aqui.`,
+        `🌸 Seus sentimentos são válidos. Quer me contar mais sobre o que está pesando?`,
+        `Não está errado se sentir assim. Você quer falar sobre isso ou prefere que a gente foque em alguma ação prática?`
+    ]
+};
+
+function detectCategory(text) {
+    const lowerText = text.toLowerCase();
+    
+    for (const keyword of violenceKeywords.risco_iminente) {
+        if (lowerText.includes(keyword)) return 'emergencia';
+    }
+    
+    if (/(tipos? de viol[êe]ncia|quais.*viol[êe]ncia|formas? de viol[êe]ncia)/i.test(text)) return 'tipos';
+    if (/(como denunciar|fazer den[úu]ncia|registrar|boletim de ocorr[êe]ncia|onde denunciar)/i.test(text)) return 'denuncia';
+    if (/(onde.*ajuda|buscar ajuda|locais? de ajuda|onde recorrer|onde ir)/i.test(text)) return 'ajuda';
+    if (/(tenho medo|estou com medo|n[ãa]o sei o que fazer|com medo de denunciar|medo dele|medo dela)/i.test(text)) return 'medo';
+    
+    if (/^(oi|ol[áa]|bom dia|boa tarde|boa noite|hey|hi|tudo bem|e a[íi])\b/i.test(text.trim()) && text.length < 30) return 'saudacao';
+    if (/^(obrigad[ao]|valeu|muito obrigad[ao]|agrade[çc]o|tchau|at[ée] mais)\b/i.test(text.trim()) && text.length < 40) return 'agradecimento';
+    
+    const types = ['fisica', 'psicologica', 'sexual', 'patrimonial', 'moral'];
+    const scores = {};
+    for (const type of types) {
+        scores[type] = 0;
+        for (const keyword of violenceKeywords[type]) {
+            if (lowerText.includes(keyword)) scores[type]++;
+        }
+    }
+    
+    let maxScore = 0, detectedType = null;
+    for (const type of types) {
+        if (scores[type] > maxScore) { maxScore = scores[type]; detectedType = type; }
+    }
+    if (detectedType && maxScore > 0) return detectedType;
+    
+    return 'default';
+}
+
+function detectShortContext(text) {
+    const lower = text.toLowerCase().trim();
+    if (/^(sim|isso mesmo|exato|com certeza|verdade|é isso|aham)\b/.test(lower) && lower.length < 25) return 'sim';
+    if (/^(n[ãa]o sei|talvez|n[ãa]o tenho certeza|sei l[áa])\b/.test(lower) && lower.length < 30) return 'nao_sei';
+    if (/(estou triste|t[oô] mal|me sinto mal|estou chorando|n[ãa]o aguento|cansada)/.test(lower)) return 'triste';
+    return null;
+}
+
+function pickVariation(category) {
+    if (!responseVariations[category]) return responseVariations.default[0];
+    const variations = responseVariations[category];
+    if (!conversationState.usedVariations[category]) conversationState.usedVariations[category] = [];
+    if (conversationState.usedVariations[category].length >= variations.length) {
+        conversationState.usedVariations[category] = [];
+    }
+    const available = variations.map((_, i) => i).filter(i => !conversationState.usedVariations[category].includes(i));
+    const chosen = available[Math.floor(Math.random() * available.length)];
+    conversationState.usedVariations[category].push(chosen);
+    return variations[chosen];
+}
+
+function buildResponse(text) {
+    conversationState.messageCount++;
+    
+    const shortContext = detectShortContext(text);
+    if (shortContext && conversationState.lastCategory && conversationState.messageCount > 1) {
+        const opts = contextualResponses[shortContext];
+        return opts[Math.floor(Math.random() * opts.length)];
+    }
+    
+    const category = detectCategory(text);
+    
+    if (category === conversationState.lastCategory && followUps[category] && conversationState.topicsDiscussed.has(category)) {
+        const fups = followUps[category];
+        return fups[Math.floor(Math.random() * fups.length)];
+    }
+    
+    conversationState.lastCategory = category;
+    conversationState.topicsDiscussed.add(category);
+    return pickVariation(category);
+}
+
+const userInput = document.getElementById('userInput');
+const charCount = document.getElementById('charCount');
+
+userInput.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+    charCount.textContent = `${this.value.length}/500`;
+});
+
+userInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+
+function sendMessage() {
+    const message = userInput.value.trim();
+    if (!message) return;
+    
+    const welcome = document.getElementById('welcomeMessage');
+    if (welcome) welcome.style.display = 'none';
+    
+    addMessage(message, 'user');
+    userInput.value = '';
+    userInput.style.height = 'auto';
+    charCount.textContent = '0/500';
+    
+    const sendBtn = document.getElementById('sendBtn');
+    sendBtn.disabled = true;
+    const typingId = showTypingIndicator();
+    
+    setTimeout(() => {
+        removeTypingIndicator(typingId);
+        const response = buildResponse(message);
+        addMessage(response, 'assistant');
+        sendBtn.disabled = false;
+        userInput.focus();
+    }, 700 + Math.random() * 700);
+}
+
+function addMessage(text, sender) {
+    const chatContainer = document.getElementById('chatContainer');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}`;
+    
+    const now = new Date();
+    const time = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    
+    let processedText = text.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>');
+    
+    if (sender === 'assistant') {
+        messageDiv.innerHTML = `
+            <svg class="avatar" viewBox="0 0 200 200"><use href="#iaProtegeIcon"/></svg>
+            <div class="message-bubble">
+                <p>${processedText}</p>
+                <div class="message-time">${time}</div>
+            </div>`;
+    } else {
+        messageDiv.innerHTML = `
+            <div class="message-bubble">
+                <p>${processedText}</p>
+                <div class="message-time">${time}</div>
+            </div>`;
+    }
+    
+    chatContainer.appendChild(messageDiv);
+    document.getElementById('section-chat').scrollTop = document.getElementById('section-chat').scrollHeight;
+}
+
+function showTypingIndicator() {
+    const chatContainer = document.getElementById('chatContainer');
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'message assistant';
+    typingDiv.id = 'typing-indicator-' + Date.now();
+    typingDiv.innerHTML = `
+        <svg class="avatar" viewBox="0 0 200 200"><use href="#iaProtegeIcon"/></svg>
+        <div class="typing-indicator"><span></span><span></span><span></span></div>`;
+    chatContainer.appendChild(typingDiv);
+    document.getElementById('section-chat').scrollTop = document.getElementById('section-chat').scrollHeight;
+    return typingDiv.id;
+}
+
+function removeTypingIndicator(id) {
+    const indicator = document.getElementById(id);
+    if (indicator) indicator.remove();
+}
+
+function sendQuickMessage(message) {
+    userInput.value = message;
+    sendMessage();
+}
+
+function callEmergency(number) {
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+        window.location.href = `tel:${number}`;
+    } else {
+        alert(`📞 Para ligar para ${number}:\n\nDisque ${number} no seu telefone.\nGratuito, 24 horas.\n\n${number === '180' ? 'Central de Atendimento à Mulher' : 'Polícia Militar - Emergências'}`);
+    }
+}
+
+function switchTab(tabName) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('section-' + tabName).classList.remove('hidden');
+    document.getElementById('tab-' + tabName).classList.add('active');
+    document.getElementById('inputContainer').style.display = tabName === 'chat' ? 'flex' : 'none';
+}
+
+window.onload = function() { userInput.focus(); };
+</script>
+</body>
+</html>
